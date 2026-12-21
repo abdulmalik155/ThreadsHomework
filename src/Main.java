@@ -1,3 +1,6 @@
+import FiveThreads.Counter;
+import FiveThreads.MyThread;
+
 public class Main {
 
     void main() throws InterruptedException {

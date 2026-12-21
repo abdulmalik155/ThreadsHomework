@@ -1,3 +1,5 @@
+package FiveThreads;
+
 public class MyThread extends Thread {
 
     private final Counter counter;
@@ -13,7 +15,6 @@ public class MyThread extends Thread {
     @Override
     public void run() {
         while(true){
-
             if (counter.getCounter() == start - 1) {
                 counter.incrementAndPrint(start, end);
                 return;
