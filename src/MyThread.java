@@ -1,28 +1,30 @@
 public class MyThread extends Thread {
 
-    private Counter counter;
+    private final Counter counter;
+    private final int start;
+    private final int end;
 
-    public MyThread(Counter counter) {
+    public MyThread(Counter counter, int start, int end) {
         this.counter = counter;
+        this.start = start;
+        this.end = end;
     }
 
     @Override
     public void run() {
-        synchronized (counter) {
-            while(!counter.getStatus()){
-                try {
-                    wait();
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
+        while(true){
+
+            if (counter.getCounter() == start - 1) {
+                counter.incrementAndPrint(start, end);
+                return;
             }
-            counter.setStatus(false);
-            for (int i = 0; i < 10; i++) {
-                counter.incrementAndPrint();
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
             }
-            counter.setStatus(true);
-            notifyAll();
         }
+
     }
 
 

@@ -1,19 +1,15 @@
 public class Counter {
-
     private int counter = 0;
-    private boolean status = true;
-    public void incrementAndPrint(){
-        counter++;
-        System.out.println(Thread.currentThread().getName() + " -> "+counter);
+
+    public synchronized void incrementAndPrint(int start, int end) {
+        while (start <= end) {
+            System.out.println(Thread.currentThread().getName() + " -> " + start);
+            start++;
+            counter++;
+        }
     }
 
-    public boolean getStatus(){
-        return status;
+    public int getCounter() {
+        return counter;
     }
-
-    public void setStatus(boolean status){
-        this.status = status;
-    }
-
-
 }
